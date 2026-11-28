@@ -5,3 +5,8 @@ node_modules/
 /morong/
 
 /backups/
+
+# Python MCP server
+__pycache__/
+*.py[cod]
+.venv/

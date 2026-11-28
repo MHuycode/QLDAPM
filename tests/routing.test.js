@@ -54,6 +54,11 @@ test('Link trực tiếp chỉ mở chức năng thuộc vai trò và giữ link
  page.run("navigate('reports')");assert.equal(page.run('tab'),'reports');
  page.run("user={role:'manager'};navigate('reports')");assert.equal(page.run('tab'),'home');
  page.run("user={role:'student'};navigate('reviews')");assert.equal(page.run('tab'),'home');
+ page.run("navigate('stay-history')");assert.equal(page.run('tab'),'stay-history');
+ assert.equal(page.location.hash,'#/stay-history');
+ const historyPage=browser('#/stay-history');historyPage.run("user={role:'student'}");await historyPage.run('loadDashboard()');assert.equal(historyPage.run('tab'),'stay-history');
+ page.run("user={role:'manager'};navigate('stay-history')");assert.equal(page.run('tab'),'stay-history');
+ page.run("user={role:'admin'};navigate('stay-history')");assert.equal(page.run('tab'),'stay-history');
  page.run("navigate('not-a-page')");assert.equal(page.location.hash,'#/home');
  const root=browser();root.run("user={role:'student'}");await root.run('loadDashboard()');
  assert.equal(root.location.hash,'#/home');assert.equal(root.entries.length,1);

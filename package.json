@@ -7,7 +7,7 @@
     "start": "node server.js",
     "demo": "node scripts/start-demo.js",
     "db:setup": "node scripts/setup-db.js",
-    "test": "node --test --test-concurrency=1",
+    "test": "node scripts/run-tests.js",
     "db:seed:rooms": "node scripts/seed-rooms.js"
   },
   "dependencies": {

@@ -82,6 +82,14 @@ test('Lưu trú: nhận, chuyển, gia hạn, trả, lịch sử và phân quy�
  assert.equal((await api('/student/stays/'+stay.id+'/list-entry','DELETE',null,s1.cookie)).status,200);
  assert.equal((await api('/student/stays/'+stay.id+'/list-entry','DELETE',null,s1.cookie)).status,200);
  view=await api('/student/stays','GET',null,s1.cookie);assert.ok(!view.data.stays.some(s=>s.id===stay.id));assert.ok(!view.data.events.some(e=>e.stay_id===stay.id));
+ assert.equal((await api('/student/stays/history')).status,401);
+ for(const staff of [manager,admin])assert.equal((await api('/student/stays/history','GET',null,staff.cookie)).status,403);
+ const history=await api('/student/stays/history','GET',null,s1.cookie);assert.equal(history.status,200);
+ assert.equal(history.data.stays.find(s=>s.id===stay.id).status,'ended');
+ for(const action of ['checkin','transfer','renew','checkout'])assert.ok(history.data.events.some(e=>e.stay_id===stay.id&&e.action===action));
+ assert.ok(history.data.events.some(e=>e.action==='transfer'&&e.details.includes('101')&&e.details.includes('102')));
+ const otherHistory=await api('/student/stays/history?studentId='+s1.id,'GET',null,s2.cookie);
+ assert.equal(otherHistory.status,200);assert.ok(!otherHistory.data.stays.some(s=>s.id===stay.id));assert.ok(!otherHistory.data.events.some(e=>e.stay_id===stay.id));
  assert.ok((await api('/staff/stays','GET',null,admin.cookie)).data.stays.some(s=>s.id===stay.id));
  const [ended]=await pool.execute('SELECT status,assigned_bed_id FROM housing_applications WHERE id=?',[stay.application]);assert.equal(ended[0].status,'completed');assert.equal(ended[0].assigned_bed_id,null);
  assert.equal((await api('/student/applications/'+stay.application+'/list-entry','DELETE',null,s2.cookie)).status,404);

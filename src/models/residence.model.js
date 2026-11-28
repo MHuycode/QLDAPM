@@ -68,6 +68,29 @@ export async function listStudentStays(studentId) {
   return { stays, events, today: localDate() };
 }
 
+export async function listStudentStayHistory(studentId, area = null) {
+  const scope = area === null ? '' : ' AND s.area_code=?';
+  const params = area === null ? [studentId] : [studentId, area];
+  const [stays] = await pool.execute(
+    `SELECT s.id,s.area_code,s.room_code,s.room_type,s.status,
+      DATE_FORMAT(s.start_date,'%Y-%m-%d') AS start_date,
+      DATE_FORMAT(s.end_date,'%Y-%m-%d') AS end_date,
+      s.checked_in_at,s.checked_out_at,s.created_at
+      FROM residence_stays s WHERE s.student_id=?${scope} ORDER BY s.created_at DESC,s.id DESC`,
+    params
+  );
+  // Hidden list entries remain part of the student's permanent residence history.
+  const [events] = await pool.execute(
+    `SELECT e.id,e.stay_id,e.action,e.note,e.details,e.created_at,u.name AS actor_name
+      FROM residence_events e JOIN residence_stays s ON s.id=e.stay_id
+      LEFT JOIN users u ON u.id=e.actor_id WHERE s.student_id=?${scope}
+      ORDER BY e.created_at DESC,e.id DESC`,
+    params
+  );
+  return { stays, events };
+}
+
+
 export async function getStayOptions(stayId) {
   const [rows] = await pool.execute(selectStay + ' WHERE s.id=?', [stayId]);
   const s = rows[0];

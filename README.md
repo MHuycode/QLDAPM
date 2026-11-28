@@ -1,120 +1,108 @@
 # KTX Connect
 
-Ứng dụng web quản lý ký túc xá, kết nối sinh viên với ban quản lý trong quá trình đăng kí chỗ ở, xét duyệt, lưu trú và xử lý yêu cầu hỗ trợ. Hệ thống hỗ trợ nhiều khu ký túc xá, phân quyền theo vai trò và giới hạn phạm vi thao tác của quản lý theo khu phụ trách.
+KTX Connect là hệ thống quản lý ký túc xá dành cho sinh viên, nhân viên quản lý và quản trị viên. Ứng dụng tập trung dữ liệu khu, phòng, chỗ ở, hồ sơ đăng kí, quá trình lưu trú và yêu cầu hỗ trợ trên cùng một nền tảng, với quyền truy cập theo vai trò và khu phụ trách.
 
-## Chức năng
+Tài liệu này dành cho đơn vị tiếp nhận mã nguồn, người triển khai và người bảo trì hệ thống. Phiên bản ứng dụng được quản lý trong [package.json](package.json); danh sách phiên bản thư viện được cố định bằng [package-lock.json](package-lock.json).
 
-| Phân hệ | Chức năng chính |
+## Phạm vi chức năng
+
+| Phân hệ | Nội dung |
 | --- | --- |
-| Tài khoản và xác thực | Đăng kí, đăng nhập, quản lý phiên, cập nhật hồ sơ và đổi mật khẩu. Yêu cầu đăng kí quản lý công khai cần admin xét duyệt trước khi tạo tài khoản. |
-| Quản lý tài khoản | Admin tìm kiếm, lọc, tạo và chỉnh sửa tài khoản; khóa/mở khóa, đặt lại mật khẩu và xóa tài khoản theo quy tắc nghiệp vụ. |
-| Khu và phòng ở | Quản lý khu, phòng, sức chứa, giới tính phù hợp và trạng thái sử dụng; xem danh sách sinh viên đang ở từng phòng. |
-| Đăng kí chỗ ở | Sinh viên tìm phòng, gửi hồ sơ, giữ chỗ khi còn trống, theo dõi trạng thái và rút hồ sơ chưa được duyệt. |
-| Xét duyệt đăng kí | Duyệt, từ chối hoặc đưa vào danh sách chờ cho đúng phòng sinh viên đã chọn. |
-| Quản lý lưu trú | Xác nhận nhận phòng, theo dõi thời hạn, phòng hiện tại và các hồ sơ đã kết thúc. |
-| Yêu cầu lưu trú | Sinh viên gửi yêu cầu chuyển phòng, gia hạn hoặc trả/hủy chỗ; quản lý xét duyệt trong mục riêng. |
-| Yêu cầu hỗ trợ | Báo hỏng, yêu cầu sửa chữa, phản hồi tiến độ và xác nhận hoàn tất. |
-| Báo cáo hệ thống | Admin xem thống kê phòng/chỗ ở, lưu trú, đăng kí, yêu cầu lưu trú và hỗ trợ; lọc theo khu và khoảng ngày. |
+| Tài khoản và xác thực | Đăng kí, đăng nhập, đăng xuất, cập nhật hồ sơ, đổi mật khẩu và quản lý phiên. Đăng kí quản lý cần admin xét duyệt. |
+| Quản lý tài khoản | Admin tạo, tra cứu, chỉnh sửa, khóa/mở khóa, đặt lại mật khẩu và xóa mềm tài khoản theo điều kiện nghiệp vụ. |
+| Quản lý phòng ở | Quản lý khu, phòng, loại phòng, giới tính, sức chứa, trạng thái sử dụng và danh sách sinh viên đang ở phòng. |
+| Đăng kí chỗ ở | Sinh viên tìm phòng, gửi hồ sơ, giữ chỗ khi còn trống, vào danh sách chờ khi phòng đầy và rút hồ sơ chưa duyệt. |
+| Xét duyệt đăng kí | Duyệt, từ chối hoặc đưa vào danh sách chờ theo đúng phòng sinh viên đã đăng kí. |
+| Lưu trú sinh viên | Xác nhận nhận phòng, theo dõi thời hạn và tình trạng lưu trú. |
+| Yêu cầu lưu trú | Sinh viên gửi yêu cầu chuyển phòng, gia hạn, trả phòng hoặc hủy chỗ; nhân viên xét duyệt. |
+| Lịch sử lưu trú | Tra cứu các đợt lưu trú và diễn biến nhận/chuyển/gia hạn/trả phòng, kể cả hồ sơ đã ẩn khỏi danh sách. |
+| Yêu cầu hỗ trợ | Báo hỏng, yêu cầu sửa chữa, tiếp nhận, phản hồi tiến độ và xác nhận hoàn tất. |
+| Báo cáo hệ thống | Admin xem thống kê phòng/chỗ, lưu trú, hồ sơ và yêu cầu; lọc theo khu và thời gian. |
 
-Giao diện tiếng Việt, sử dụng màu xanh dương làm màu chủ đạo và bố cục thích ứng với các kích thước màn hình.
-
-## Vai trò và phạm vi truy cập
+### Vai trò và quyền truy cập
 
 | Vai trò | Phạm vi |
 | --- | --- |
-| Sinh viên | Quản lý hồ sơ cá nhân, đăng kí chỗ ở, xem phòng của mình, gửi yêu cầu lưu trú và hỗ trợ. Chỉ truy cập dữ liệu của bản thân. |
-| Quản lý ký túc xá | Quản lý phòng, xét duyệt đăng kí, lưu trú và yêu cầu của sinh viên trong khu được phân công. |
-| Admin | Quản lý khu/phòng và nghiệp vụ trên toàn hệ thống; duyệt đăng kí quản lý và quản trị tài khoản. |
+| Sinh viên | Truy cập hồ sơ, đăng kí, lưu trú, lịch sử và yêu cầu của chính mình. |
+| Quản lý ký túc xá | Quản lý phòng và xử lý nghiệp vụ, tra cứu lịch sử trong khu được phân công. |
+| Admin | Quản lý nghiệp vụ toàn hệ thống, tài khoản, khu và báo cáo; duyệt yêu cầu đăng kí quản lý. |
 
-Các kiểm tra quyền được thực hiện tại backend. Trong mục **Quản lý tài khoản**, không cho chỉnh sửa, khóa, đặt lại mật khẩu hoặc xóa tài khoản admin, kể cả tài khoản đang đăng nhập. Admin cập nhật thông tin và mật khẩu của mình qua **Hồ sơ cá nhân** và **Đổi mật khẩu**.
+Backend kiểm tra quyền cho từng yêu cầu API. Việc ẩn menu ở frontend chỉ phục vụ hiển thị. Trong phân hệ Quản lý tài khoản, các tài khoản admin được bảo vệ khỏi thao tác chỉnh sửa, khóa, đặt lại mật khẩu và xóa; admin cập nhật thông tin của mình qua Hồ sơ cá nhân và Đổi mật khẩu.
 
-## Công nghệ
+## Kiến trúc và công nghệ
 
-- **Frontend:** HTML, CSS và JavaScript thuần.
-- **Backend:** Node.js và Express, tổ chức theo MVC: routes định tuyến, middleware xác thực/phân quyền, controllers xử lý đầu vào và phản hồi, models thực hiện truy vấn/giao dịch.
-- **Cơ sở dữ liệu:** MySQL/MariaDB, sử dụng thư viện `mysql2` và pool kết nối.
-- **Xác thực:** bcrypt cho mật khẩu; cookie HttpOnly, SameSite và phiên đăng nhập lưu trong CSDL.
-- **Kiểm thử:** Node.js Test Runner, kiểm thử tích hợp với CSDL.
+- **Frontend:** HTML, CSS và JavaScript thuần, giao diện tiếng Việt, hỗ trợ nhiều kích thước màn hình.
+- **Backend:** Node.js, Express và kiến trúc MVC.
+- **CSDL:** MySQL/MariaDB, truy vấn tham số hóa qua `mysql2`, pool kết nối và giao dịch cho các nghiệp vụ thay đổi chỗ ở.
+- **Xác thực:** mật khẩu băm bằng bcrypt; phiên lưu trong CSDL và nhận diện bằng cookie `ktx_session`.
+- **Kiểm thử:** Node.js Test Runner, kiểm thử API/CSDL và kiểm thử hàm giao diện bằng `node:vm`.
 
-XAMPP cung cấp MySQL/MariaDB và phpMyAdmin cho môi trường phát triển. Backend được chạy bằng Node.js độc lập với Apache. `public/` là phần View chạy trên trình duyệt và gọi API JSON; dự án không dùng engine template phía server. `index.php` chỉ hỗ trợ mở ứng dụng qua Apache, không xử lý nghiệp vụ của hệ thống.
+Luồng xử lý chính: **trình duyệt → routes/middleware → controller → model → CSDL**. Backend trả JSON cho giao diện trong `public/`. Ứng dụng không sử dụng template engine phía server.
 
-## Cài đặt và chạy
+XAMPP có thể cung cấp MySQL/MariaDB và phpMyAdmin trong môi trường cục bộ. Máy chủ ứng dụng chạy bằng Node.js; Apache chỉ cần khi sử dụng phpMyAdmin hoặc điểm truy cập PHP tùy chọn.
 
-### Yêu cầu
+## Yêu cầu môi trường
 
-- Node.js 20 trở lên và npm.
-- MySQL/MariaDB đang hoạt động; có thể sử dụng dịch vụ MySQL trong XAMPP.
-- Tài khoản CSDL có quyền tạo database/bảng, thay đổi cấu trúc bảng và đọc/ghi dữ liệu để chạy khởi tạo, cập nhật schema.
+| Thành phần | Yêu cầu |
+| --- | --- |
+| Node.js | Phiên bản 20 trở lên, kèm npm. |
+| MySQL/MariaDB | Hỗ trợ InnoDB, giao dịch và cột sinh `STORED`. |
+| Quyền CSDL khi thiết lập | Tạo database/bảng, thay đổi cấu trúc bảng và đọc/ghi dữ liệu. |
+| Quyền CSDL khi kiểm thử | Thêm quyền tạo/xóa CSDL tạm để chạy kiểm thử thiết lập và khôi phục. |
+| Trình duyệt | Trình duyệt hiện đại có hỗ trợ JavaScript và cookie. |
 
-Các lệnh bên dưới dành cho PowerShell trên Windows. Trên môi trường khác, sử dụng `npm` thay cho `npm.cmd`.
+Các ví dụ lệnh bên dưới dùng PowerShell trên Windows. Trên nền tảng khác, thay `npm.cmd` bằng `npm`.
 
-### 1. Cài thư viện
+## Cài đặt lần đầu
 
-Mở terminal tại thư mục dự án:
+Thực hiện tại thư mục gốc dự án, nơi có `package.json`.
+
+### 1. Cài đặt thư viện
 
 ```powershell
-cd C:\xampp\htdocs\QLDAPM
 npm.cmd ci
 ```
 
-### 2. Cấu hình môi trường
+### 2. Thiết lập cấu hình
 
-Sao chép `.env.example` thành `.env` nếu chưa có, sau đó điều chỉnh thông tin kết nối:
+Sao chép [`.env.example`](.env.example) thành `.env` nếu chưa có, rồi cập nhật thông tin kết nối. Không ghi đè `.env` của môi trường đang vận hành.
 
-```dotenv
-PORT=3000
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=ktx_connect
-```
+| Biến | Giá trị trong cấu hình mẫu | Ý nghĩa |
+| --- | --- | --- |
+| `PORT` | `3000` | Cổng HTTP của Node.js. |
+| `DB_HOST` | `127.0.0.1` | Địa chỉ máy chủ CSDL. |
+| `DB_PORT` | `3306` | Cổng MySQL/MariaDB. |
+| `DB_USER` | `root` | Tài khoản kết nối CSDL. |
+| `DB_PASSWORD` | Trống | Mật khẩu kết nối CSDL. |
+| `DB_NAME` | `ktx_connect` | Tên CSDL của ứng dụng. |
 
-`.env` được loại khỏi Git. Cấu hình root với mật khẩu trống ở trên dành cho XAMPP cục bộ; sử dụng tài khoản CSDL và mật khẩu phù hợp khi vận hành ở môi trường khác.
+Cấu hình `root` không mật khẩu dành cho XAMPP cục bộ. Khi triển khai ở môi trường khác, dùng tài khoản CSDL riêng và quyền phù hợp. `.env` đã được loại khỏi Git.
 
-### 3. Khởi tạo cơ sở dữ liệu
+### 3. Khởi tạo CSDL
 
-Bật **MySQL** trong XAMPP, sau đó chạy:
+Khởi động MySQL/MariaDB; nếu dùng XAMPP, bật dịch vụ **MySQL**. Sau đó chạy:
 
 ```powershell
 npm.cmd run db:setup
 ```
 
-Chỉ cần chạy lệnh này **một lần** trên máy mới. Nếu CSDL chưa có dữ liệu, lệnh tự tạo đầy đủ bảng, 1 admin, 5 quản lý, 100 sinh viên, 50 phòng và 80 hồ sơ đang lưu trú. Không cần chạy thêm lệnh tạo phòng hoặc reset dữ liệu.
+**Trên CSDL trống**, một lần chạy tạo cấu trúc và toàn bộ bộ dữ liệu khởi tạo: 1 admin, 5 quản lý, 100 sinh viên, 50 phòng và 80 đợt đang lưu trú. Không cần chạy thêm lệnh tạo phòng.
 
-Khi chạy lại trên CSDL đã có dữ liệu, lệnh bổ sung bảng/cột và tài khoản khởi tạo còn thiếu; không xóa dữ liệu, ghi đè mật khẩu hoặc tạo lại bộ dữ liệu mẫu. Những chuyển đổi dữ liệu cần thiết, như cập nhật hồ sơ chờ sang quy trình giữ chỗ, được thực hiện theo schema hiện tại.
+**Trên CSDL đã có dữ liệu**, lệnh cập nhật cấu trúc còn thiếu, thực hiện chuyển đổi hồ sơ cũ sang cơ chế giữ chỗ khi cần và bổ sung tài khoản khởi tạo còn thiếu. Lệnh không xóa dữ liệu hiện có, không ghi đè mật khẩu và không tạo lại toàn bộ dữ liệu mẫu.
 
-### 4. Khởi động ứng dụng
+Lệnh thiết lập hiện tạo dữ liệu mẫu khi CSDL trống; chưa có tùy chọn khởi tạo chỉ cấu trúc cho môi trường vận hành chính thức. Cần chuẩn bị bộ dữ liệu và tài khoản vận hành trước khi tiếp nhận sử dụng thực tế.
+
+### 4. Khởi động và kiểm tra
 
 ```powershell
 npm.cmd start
 ```
 
-Truy cập **http://localhost:3000**. Giữ terminal chạy trong lúc sử dụng ứng dụng. Khi thay đổi backend, dừng bằng `Ctrl + C` rồi chạy lại; nếu Windows hỏi `Terminate batch job (Y/N)?`, chọn `Y` để dừng.
+Mở **http://localhost:3000**, hoặc cổng đã cấu hình. Kiểm tra đăng nhập và mở các chức năng tương ứng với từng vai trò.
 
-### Demo qua Internet (tùy chọn)
+Máy chủ hiện lắng nghe tại `127.0.0.1`. Truy cập qua mạng ngoài máy chủ cần cấu hình reverse proxy phù hợp.
 
-Cài [cloudflared từ nguồn chính thức](https://developers.cloudflare.com/tunnel/downloads/) vào PATH; trên Windows cũng có thể đặt tệp `cloudflared.exe` trong `.tools/` (thư mục này được Git bỏ qua). Bật MySQL và dừng ứng dụng đang chạy trên cùng cổng trước khi mở demo:
-
-```powershell
-npm.cmd run demo
-```
-
-Lệnh chạy ứng dụng và Cloudflare Quick Tunnel, in ra link HTTPS dạng `https://...trycloudflare.com`. Người có link có thể truy cập web; các API vẫn yêu cầu đăng nhập và phân quyền như khi chạy cục bộ. Chỉ chia sẻ tài khoản và dữ liệu dùng cho demo. Dữ liệu sử dụng là CSDL được cấu hình trong `.env`; lệnh không tạo lại dữ liệu.
-
-Giữ máy, MySQL, Internet và terminal hoạt động trong buổi demo. Nhấn `Ctrl + C` để tắt cả ứng dụng lẫn kết nối. Link thay đổi sau mỗi lần chạy. Chế độ demo nhận thông tin HTTPS từ proxy trên máy cục bộ để đăng nhập và cookie hoạt động qua tunnel. Cách chạy thông thường vẫn là `npm.cmd start`.
-
-### Mở ứng dụng qua Apache (tùy chọn)
-
-Sau khi cài thư viện, cấu hình và khởi tạo CSDL, có thể bật **Apache** cùng **MySQL** trong XAMPP rồi mở **http://localhost/QLDAPM/** nếu dự án nằm tại `C:\xampp\htdocs\QLDAPM` và Apache dùng cổng 80.
-
-`.htaccess` đưa truy cập thư mục gốc tới `index.php`. Tệp PHP đọc `PORT` trong `.env` (mặc định 3000), kiểm tra máy chủ Node.js, thử khởi động `server.js` nếu chưa chạy rồi chuyển trình duyệt sang cổng ứng dụng. Cách này cần lệnh `node` có trong PATH của Apache và PHP được phép chạy tiến trình. Nếu Node.js không tự khởi động, chạy `npm.cmd start` thủ công.
-
-Apache không bắt buộc khi truy cập trực tiếp Node.js. Muốn mở [phpMyAdmin](http://localhost/phpmyadmin/index.php?route=/database/structure&db=ktx_connect), cần bật thêm Apache. Không mở trực tiếp `public/index.html` bằng đường dẫn file vì giao diện cần API của Node.js.
-
-## Tài khoản và dữ liệu mẫu
-
-Sau lần thiết lập đầu tiên trên CSDL trống, có thể đăng nhập bằng:
+## Dữ liệu khởi tạo và tài khoản kiểm tra
 
 | Vai trò | Email | Mật khẩu ban đầu |
 | --- | --- | --- |
@@ -122,167 +110,162 @@ Sau lần thiết lập đầu tiên trên CSDL trống, có thể đăng nhập
 | Quản lý Khu A | `quanly@ktx.local` | `Ktx@2026!` |
 | Sinh viên | `sinhvien@ktx.local` | `Ktx@2026!` |
 
-Bộ dữ liệu gồm 1 admin, 5 quản lý và 100 sinh viên. Các quản lý còn lại dùng email `quanly02@ktx.local` đến `quanly05@ktx.local`; các sinh viên còn lại dùng `sinhvien002@ktx.local` đến `sinhvien100@ktx.local`. Mật khẩu ban đầu của tất cả tài khoản mẫu là `Ktx@2026!`.
+Các quản lý còn lại dùng `quanly02@ktx.local` đến `quanly05@ktx.local`; các sinh viên còn lại dùng `sinhvien002@ktx.local` đến `sinhvien100@ktx.local`. Bộ dữ liệu khởi tạo dùng chung mật khẩu ban đầu trong bảng; mật khẩu có thể đã được thay đổi sau khi sử dụng.
 
-Mỗi khu A/B có 25 phòng, ít nhất 3 phòng đầy và 2 phòng gần đầy. Có sẵn 80 sinh viên đang lưu trú để thử các yêu cầu hỗ trợ, chuyển/gia hạn/trả phòng; 20 sinh viên còn lại chưa có phòng để thử đăng kí chỗ ở.
+Mỗi khu A/B có 25 phòng, ít nhất 3 phòng đầy và 2 phòng gần đầy. Có 80 sinh viên đang lưu trú và 20 sinh viên chưa có phòng, phục vụ kiểm tra các luồng nghiệp vụ.
 
-Các tài khoản trên phục vụ môi trường phát triển và kiểm thử. Mật khẩu có thể đã được thay đổi qua ứng dụng. Với CSDL đã có dữ liệu, `db:setup` chỉ bổ sung ba tài khoản trong bảng nếu còn thiếu, không tạo lại toàn bộ tài khoản mẫu.
+Mã đăng kí tài khoản hiện được cố định trong backend: **sinh viên `456`**, **quản lý `123`**. Không có chức năng đăng kí admin công khai. Các mã cố định và thông tin đăng nhập mẫu cần được thay thế hoặc kiểm soát trước khi mở sử dụng thực tế.
 
-Đăng kí công khai hiện sử dụng mã cố định: **sinh viên `456`**, **quản lý `123`**. Sinh viên nhập MSSV, trường và giới tính khi tạo tài khoản; quản lý chọn khu phụ trách và chờ admin duyệt. Không có đăng kí admin công khai.
+## Các lệnh quản trị dự án
 
-### Bổ sung phòng mẫu (tùy chọn)
+| Lệnh | Chức năng |
+| --- | --- |
+| `npm.cmd start` | Chạy máy chủ ứng dụng. |
+| `npm.cmd run db:setup` | Khởi tạo/cập nhật cấu trúc và xử lý dữ liệu khởi tạo. |
+| `npm.cmd test` | Tự mở máy chủ kiểm thử, chạy các tệp trong `tests/`, rồi tắt máy chủ kiểm thử. |
+| `npm.cmd run db:seed:rooms` | Bổ sung các mã phòng còn thiếu trong bộ 50 phòng mẫu; giữ nguyên phòng đã tồn tại. |
+| `node scripts/reset-demo-data.js --confirm-reset` | Xóa dữ liệu hiện có và tạo lại bộ dữ liệu mẫu sau khi sao lưu. |
 
-```powershell
-npm.cmd run db:seed:rooms
-```
+**Lệnh reset là thao tác xóa dữ liệu**, chỉ cho phép với CSDL `ktx_connect`. Script ghi bản sao SQL vào `backups/` trước khi xóa và tạo lại dữ liệu trong giao dịch. Chỉ dùng khi đã chủ động quyết định thay toàn bộ dữ liệu; không dùng để cài đặt hoặc nâng cấp thông thường.
 
-Bổ sung các mã phòng còn thiếu trong bộ 50 phòng mẫu ở Khu A và Khu B. Mã phòng đã tồn tại được giữ nguyên; lệnh không ghi đè phòng hoặc chỗ ở đang có. Không cần chạy lệnh này khi cài đặt lần đầu vì `db:setup` đã tạo đủ dữ liệu.
+`demo-data.js` và `backup-database.js` là thư viện dùng chung. `reserve-pending-applications.js` được thiết lập CSDL gọi tự động; không cần chạy riêng trong quy trình cài đặt chuẩn.
 
-### Tạo lại dữ liệu mẫu (tùy chọn)
+## Quy tắc nghiệp vụ chính
 
-Chỉ dùng khi muốn xóa dữ liệu hiện có và thay bằng bộ dữ liệu mẫu ban đầu:
+### Đăng kí và xét duyệt
 
-```powershell
-node scripts/reset-demo-data.js --confirm-reset
-```
-
-Lệnh chỉ cho phép chạy với CSDL `ktx_connect`, xuất bản sao SQL vào `backups/` trước khi xóa rồi tạo lại dữ liệu trong giao dịch. Thư mục sao lưu không được đưa lên Git. Không dùng lệnh reset để cài đặt lần đầu hoặc cập nhật schema.
-
-Các tệp `demo-data.js` và `backup-database.js` là thư viện dùng chung của các script; không cần chạy riêng. Việc chuyển đổi hồ sơ chờ trong `reserve-pending-applications.js` được `db:setup` gọi tự động.
-
-## Quy tắc nghiệp vụ
-
-### Đăng kí và giữ chỗ
-
-- Mỗi sinh viên có tối đa một hồ sơ đang chờ xét duyệt, trong danh sách chờ hoặc đã duyệt.
-- Gửi đăng kí khi còn chỗ sẽ giữ ngay một chỗ, tăng số chỗ sử dụng/giữ và đưa hồ sơ vào **Chờ xét duyệt**. Phòng hết chỗ nhận hồ sơ vào **Danh sách chờ**, không phân vượt sức chứa.
-- Sinh viên được rút hồ sơ chờ xét duyệt hoặc trong danh sách chờ. Từ chối, rút hoặc chuyển hồ sơ giữ chỗ sang danh sách chờ sẽ trả lại chỗ tạm giữ.
-- Quản lý chỉ duyệt đúng phòng sinh viên đã chọn. Hồ sơ đã giữ chỗ dùng lại chính chỗ đó khi duyệt, không cộng thêm lần nữa. Hồ sơ danh sách chờ chỉ được giữ chỗ khi phòng có chỗ trống.
-- Số chỗ sử dụng/giữ bao gồm hồ sơ đang giữ chỗ chờ duyệt, sinh viên chờ nhận phòng và sinh viên đang ở.
+- Mỗi sinh viên có tối đa một hồ sơ chờ duyệt, trong danh sách chờ hoặc đã duyệt còn hiệu lực.
+- Gửi hồ sơ vào phòng còn trống sẽ giữ ngay một chỗ. Phòng đầy tiếp nhận hồ sơ vào danh sách chờ và chưa giữ chỗ.
+- Nhân viên chỉ duyệt đúng phòng đã đăng kí. Duyệt hồ sơ đang giữ chỗ dùng lại chỗ đó; không tăng số chỗ lần thứ hai.
+- Rút, từ chối hoặc chuyển hồ sơ đang giữ chỗ sang danh sách chờ sẽ giải phóng chỗ tạm giữ.
 
 ### Lưu trú và yêu cầu thay đổi
 
-- Duyệt đăng kí tạo lưu trú **Chờ nhận phòng**. Quản lý xác nhận nhận phòng để chuyển sang **Đang lưu trú** và bắt đầu thời hạn thực tế.
-- Sinh viên gửi yêu cầu chuyển phòng, gia hạn hoặc trả/hủy chỗ từ **Phòng của tôi**. Quản lý/admin xử lý trong **Xét duyệt yêu cầu lưu trú**.
-- Chuyển phòng chỉ thực hiện trong cùng khu, đúng giới tính, phòng đang mở và còn chỗ; có thể chọn loại phòng khác. Gia hạn từ 1-12 tháng mỗi yêu cầu.
-- Mỗi lưu trú chỉ có một yêu cầu đang chờ duyệt. Việc gửi yêu cầu chưa làm thay đổi phòng hay thời hạn.
-- Duyệt trả/hủy chỗ sẽ giải phóng chỗ, kết thúc lưu trú và chuyển hồ sơ đăng kí sang **Đã hoàn tất lưu trú**.
+- Duyệt hồ sơ tạo trạng thái **Chờ nhận phòng**; xác nhận nhận phòng chuyển sang **Đang lưu trú**.
+- Sinh viên gửi yêu cầu chuyển phòng, gia hạn hoặc trả/hủy chỗ. Nhân viên xử lý trong **Xét duyệt yêu cầu lưu trú**.
+- Chuyển phòng yêu cầu cùng khu, đúng giới tính, phòng đang mở và còn chỗ. Gia hạn cho phép 1–12 tháng mỗi yêu cầu.
+- Mỗi đợt lưu trú chỉ có một yêu cầu đang chờ. Chỗ ở và thời hạn chỉ thay đổi sau khi được duyệt.
+- Trả/hủy chỗ được duyệt sẽ giải phóng chỗ, kết thúc lưu trú và hoàn tất hồ sơ đăng kí.
+- Quá hạn được cảnh báo; hệ thống không tự trả phòng hoặc giải phóng chỗ khi hết hạn.
 
-### Hỗ trợ sinh viên
+### Hỗ trợ, lịch sử và xóa dữ liệu
 
-Luồng xử lý: **Đã gửi → Đang xử lý → Kết thúc**.
+- Hỗ trợ đi theo luồng **Đã gửi → Đang xử lý → Kết thúc**; sinh viên chủ yêu cầu xác nhận hoàn tất. Có các nhánh từ chối hoặc rút theo trạng thái.
+- Người tiếp nhận được cố định sau khi nhận phiếu. Sau chuyển/trả phòng, phiếu phòng cũ không còn trong phạm vi xử lý của nhân viên; sinh viên vẫn đọc được lịch sử theo quyền.
+- **Xóa khỏi danh sách** chỉ ẩn bản ghi đối với tài khoản thực hiện. Lịch sử và dữ liệu nghiệp vụ được giữ lại.
+- **Xóa tài khoản** là xóa mềm và thu hồi quyền đăng nhập. Tài khoản còn chỗ ở hoặc hồ sơ đang xử lý phải hoàn tất các nghiệp vụ liên quan trước khi xóa.
+- **Xem lịch sử lưu trú** là mục riêng cho cả ba vai trò. Sinh viên xem của mình; quản lý tra cứu trong khu phụ trách; admin tra cứu toàn hệ thống.
 
-Sinh viên đang lưu trú có thể báo hỏng, yêu cầu sửa chữa và theo dõi phản hồi. Người tiếp nhận được ghi theo tài khoản quản lý/admin tiếp nhận và giữ cố định. Chỉ sinh viên chủ yêu cầu xác nhận vấn đề đã được xử lý mới kết thúc yêu cầu; có các nhánh từ chối hoặc rút khi còn ở trạng thái cho phép.
+### Báo cáo
 
-Sau khi chuyển hoặc trả phòng, yêu cầu hỗ trợ của phòng cũ không còn hiển thị cho admin/quản lý. Sinh viên vẫn xem được lịch sử ở chế độ chỉ đọc.
+Báo cáo hệ thống chỉ dành cho admin. Thống kê phòng/chỗ và lưu trú phản ánh tình hình hiện tại, lọc theo khu. Thống kê hồ sơ và yêu cầu lọc theo ngày gửi, tối đa 366 ngày; trạng thái hiển thị là trạng thái hiện tại của các hồ sơ gửi trong kỳ. Báo cáo tính cả hồ sơ đã ẩn để giữ đầy đủ lịch sử và chưa có xuất Excel/PDF.
 
-### Xóa khỏi danh sách và xóa tài khoản
+## Kiểm thử và kiểm tra bàn giao
 
-**Xóa khỏi danh sách** chỉ ẩn hồ sơ/yêu cầu đối với tài khoản thực hiện, không xóa lịch sử hoặc giải phóng chỗ. Chỉ áp dụng ở những trạng thái được phép.
+Bật MySQL/MariaDB, chuẩn bị CSDL kiểm thử và chạy:
 
-**Xóa tài khoản** thu hồi quyền đăng nhập và ẩn tài khoản khỏi danh sách, thống kê; lịch sử nghiệp vụ được giữ lại. Tài khoản còn giữ chỗ, lưu trú hoặc hồ sơ đang xử lý cần được giải quyết trước khi xóa. Khóa tài khoản và đặt lại mật khẩu cũng thu hồi các phiên đăng nhập hiện tại.
+```powershell
+npm.cmd test
+```
+
+Runner tự mở máy chủ trên một cổng trống của `127.0.0.1`, truyền địa chỉ cho bộ test và tự tắt sau khi hoàn tất. Không cần chạy `npm.cmd start` trước hoặc đặt `PORT`/`TEST_ORIGIN`. Mỗi lượt có bộ đếm giới hạn xác thực mới, cho phép chạy lặp lại mà không dùng chung hạn mức với lượt trước.
+
+Các tệp chạy tuần tự; các tình huống cạnh tranh trong từng tệp vẫn gửi yêu cầu đồng thời. Bộ test bao phủ xác thực, phân quyền, tài khoản, phòng/chỗ, đăng kí/giữ chỗ, xét duyệt, lưu trú, lịch sử, hỗ trợ, báo cáo, điều hướng và thiết lập dữ liệu.
+
+**Máy chủ kiểm thử riêng vẫn dùng CSDL cấu hình trong `.env`.** Sử dụng CSDL dành cho phát triển/kiểm thử và các tài khoản mẫu còn hoạt động với mật khẩu ban đầu. Các bài test tạo và dọn dữ liệu nghiệp vụ tạm; riêng kiểm thử thiết lập tạo và xóa các CSDL tạm để kiểm tra khởi tạo, sao lưu và khôi phục.
+
+Khi tiếp nhận một bản cập nhật, xác nhận lần lượt: cài đặt thư viện thành công, kết nối CSDL, cập nhật cấu trúc, bộ test thành công và đăng nhập/kiểm tra các màn hình theo từng vai trò. Kết quả chạy test cần được ghi nhận theo phiên bản mã nguồn và môi trường thực thi.
+
+## Vận hành và bảo trì
+
+### Khởi động và dừng
+
+Bật dịch vụ CSDL trước khi chạy `npm.cmd start`. Trong cách chạy bằng terminal, giữ terminal hoạt động và nhấn **Ctrl + C** tại đúng terminal đã khởi động để dừng. Trên Windows, xác nhận `Y` nếu xuất hiện `Terminate batch job (Y/N)?`.
+
+Sau khi sửa backend hoặc thay đổi `.env`, khởi động lại Node.js. Khi thay đổi cổng trong PowerShell, lưu ý biến `$env:PORT` của phiên terminal được ưu tiên hơn giá trị trong `.env`.
+
+### Cập nhật ứng dụng
+
+1. Sao lưu CSDL và giữ lại cấu hình `.env` của môi trường.
+2. Dừng tiến trình ứng dụng, tiếp nhận phiên bản mã nguồn mới.
+3. Chạy `npm.cmd ci`, sau đó `npm.cmd run db:setup` khi cập nhật cấu trúc CSDL.
+4. Chạy kiểm thử trên CSDL kiểm thử và kiểm tra các luồng theo vai trò.
+5. Khởi động lại ứng dụng, xác nhận truy cập và theo dõi lỗi.
+
+Nếu cần quay lại phiên bản trước, dùng mã nguồn và bản sao CSDL tương ứng; không giả định thay đổi schema luôn tương thích ngược.
+
+### Sao lưu và khôi phục
+
+Sao lưu định kỳ bằng công cụ đi kèm phiên bản MySQL/MariaDB đang dùng. Với `mysqldump` có trong PATH, ví dụ cục bộ dưới đây tạo bản sao nhất quán cho các bảng InnoDB:
+
+```powershell
+New-Item -ItemType Directory -Path backups -Force
+mysqldump --host=127.0.0.1 --port=3306 --user=root --password --single-transaction --default-character-set=utf8mb4 --result-file=backups/ktx_connect.sql ktx_connect
+```
+
+Thay thông tin kết nối theo `.env`; nhập mật khẩu khi được hỏi. Dùng tên tệp riêng cho từng lần sao lưu. `--result-file` ghi trực tiếp tệp SQL, tránh phụ thuộc cách chuyển hướng văn bản của PowerShell. `backup-database.js` hiện là thư viện của quy trình reset, không phải lệnh sao lưu định kỳ độc lập.
+
+Trước khi khôi phục, dừng ghi dữ liệu và xác định đúng CSDL đích. Ví dụ với CSDL `ktx_connect` đã tồn tại:
+
+```powershell
+mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-set=utf8mb4 ktx_connect --execute="SOURCE backups/ktx_connect.sql;"
+```
+
+Khôi phục có thể ghi đè dữ liệu đích. Kiểm tra bản sao trên môi trường riêng trước khi dùng cho hệ thống đang vận hành. Thư mục `backups/` không được đưa lên Git.
+
+### Truy cập qua Apache trên Windows
+
+Nếu dùng XAMPP và dự án nằm trong `C:\xampp\htdocs\QLDAPM`, có thể mở `http://localhost/QLDAPM/` khi Apache hoạt động ở cổng 80. `.htaccess` chuyển truy cập gốc tới `index.php` và chặn truy cập trực tiếp mã nguồn/cấu hình.
+
+`index.php` đọc cổng trong `.env`, kiểm tra Node.js, thử khởi động `server.js` bằng lệnh Windows nếu cần rồi chuyển hướng trình duyệt sang localhost. Cách này yêu cầu `node` có trong PATH của Apache và PHP được phép tạo tiến trình. Đây là tiện ích truy cập cục bộ; cấu hình reverse proxy cho triển khai công khai cần được thiết lập riêng.
+
+## Bảo mật và giới hạn hiện tại
+
+Ứng dụng có kiểm tra quyền tại backend, truy vấn SQL tham số hóa, băm mật khẩu, cookie HttpOnly/SameSite, kiểm tra Origin cho API thay đổi dữ liệu, các header bảo mật qua Helmet và giới hạn kích thước JSON 20 KB. Cookie được bật Secure khi yêu cầu được nhận diện là HTTPS.
+
+Đăng nhập, đăng kí và đổi mật khẩu dùng chung giới hạn 40 yêu cầu trong 15 phút theo IP. Phiên mặc định kéo dài 8 giờ hoặc 7 ngày khi ghi nhớ đăng nhập; thời hạn không tự gia hạn theo hoạt động. Các biện pháp hiện có chưa thay thế một lớp chống DoS/DDoS tại hạ tầng.
+
+Trước khi triển khai công khai, cần cấu hình HTTPS/reverse proxy và thông tin proxy tin cậy phù hợp, quản lý tiến trình, tài khoản CSDL, sao lưu, giám sát và thay thế thông tin truy cập mẫu. Cấu hình chuẩn trong mã nguồn hiện ưu tiên chạy cục bộ; chưa có bộ cấu hình vận hành chính thức hoặc cơ chế theo dõi lỗi tập trung.
+
+Các chức năng chưa tích hợp: dữ liệu tài khoản nhà trường, email/SMS/OTP, ảnh đính kèm yêu cầu hỗ trợ và khôi phục mật khẩu admin khi quên mật khẩu. Admin đang đăng nhập có thể đổi mật khẩu của mình; admin có quyền đặt lại mật khẩu cho tài khoản không phải admin.
+
+## Xử lý sự cố thường gặp
+
+| Hiện tượng | Kiểm tra và xử lý |
+| --- | --- |
+| `EADDRINUSE` | Cổng đã có tiến trình sử dụng. Kiểm tra app có đang chạy; dừng đúng phiên cũ hoặc đổi `PORT`. |
+| Máy chủ không phản hồi/CSDL không kết nối | Kiểm tra dịch vụ MySQL, cấu hình `.env`, quyền tài khoản và CSDL đã thiết lập. |
+| API trả `401` | Phiên thiếu/hết hạn hoặc đã bị thu hồi; đăng nhập lại. |
+| API trả `403` | Kiểm tra vai trò, khu phụ trách hoặc Origin của yêu cầu. |
+| API trả `409` | Dữ liệu hoặc trạng thái nghiệp vụ đã thay đổi; tải lại hồ sơ và kiểm tra điều kiện. |
+| Đăng nhập/đăng kí trả `429` | Đã chạm hạn mức; chờ hết khoảng giới hạn. Khi kiểm thử, dùng `npm.cmd test` để có máy chủ riêng cho mỗi lượt. |
+| Test lỗi `ECONNREFUSED` tới cổng cố định | Dùng runner hiện tại qua `npm.cmd test`; không gọi trực tiếp Node Test Runner với địa chỉ máy chủ chưa chạy. |
+| Giao diện chưa nhận thay đổi | Tải lại bằng Ctrl + F5; nếu đổi backend hoặc cấu hình, khởi động lại Node.js. |
+
+Lỗi backend được ghi ra terminal/luồng stderr. Khi báo lỗi, lưu phiên bản mã nguồn, bước tái hiện, thời điểm, mã HTTP và log liên quan; không đưa mật khẩu hoặc cookie phiên vào nội dung báo lỗi.
 
 ## Cấu trúc mã nguồn
 
 ```text
 QLDAPM/
-├── server.js                # Điểm khởi chạy máy chủ HTTP (Entry point)
-├── src/                     # Mã nguồn Backend theo kiến trúc MVC
-│   ├── app.js               # Khởi tạo Express, bảo mật, static files và xử lý lỗi
-│   ├── config/
-│   │   └── db.js            # Cấu hình và pool kết nối CSDL MySQL
-│   ├── middlewares/
-│   │   └── auth.middleware.js # Xác thực phiên đăng nhập, phân quyền và rate-limit
-│   ├── models/              # Tầng Model: Schema, truy vấn SQL và giao dịch nghiệp vụ
-│   │   ├── auth.model.js
-│   │   ├── account.model.js
-│   │   ├── housing.model.js
-│   │   ├── application.model.js
-│   │   ├── review.model.js
-│   │   ├── residence.model.js
-│   │   ├── stay-request.model.js
-│   │   ├── support.model.js
-│   │   └── request-visibility.model.js
-│   ├── controllers/         # Tầng Controller: Xử lý request, kiểm tra đầu vào và trả kết quả
-│   │   ├── auth.controller.js
-│   │   ├── account.controller.js
-│   │   ├── housing.controller.js
-│   │   ├── application.controller.js
-│   │   ├── review.controller.js
-│   │   ├── residence.controller.js
-│   │   ├── stay-request.controller.js
-│   │   ├── support.controller.js
-│   │   └── request-visibility.controller.js
-│   └── routes/              # Tầng Route: Định tuyến các API endpoint theo từng phân hệ
-│       ├── index.js
-│       ├── auth.routes.js
-│       ├── account.routes.js
-│       ├── housing.routes.js
-│       ├── application.routes.js
-│       ├── review.routes.js
-│       ├── residence.routes.js
-│       ├── stay-request.routes.js
-│       ├── support.routes.js
-│       └── request-visibility.routes.js
-├── public/                  # Tầng View (Frontend): HTML, CSS, JavaScript trình duyệt và ảnh
-├── scripts/                 # Khởi tạo CSDL, chuyển đổi và tạo dữ liệu mẫu
-├── tests/                   # Kiểm thử tích hợp và hành vi giao diện
-├── index.php                # Kiểm tra/khởi chạy Node.js và chuyển hướng khi mở qua Apache
-├── .htaccess                # Đưa truy cập gốc tới index.php, chặn truy cập trực tiếp file dự án
-└── .env.example             # Mẫu cấu hình môi trường
+├── server.js          # Điểm mở cổng HTTP
+├── src/
+│   ├── app.js         # Khởi tạo Express, bảo mật, static và xử lý lỗi
+│   ├── config/        # Cấu hình kết nối CSDL
+│   ├── middlewares/   # Xác thực phiên, phân quyền, giới hạn yêu cầu
+│   ├── routes/        # Định tuyến API theo phân hệ
+│   ├── controllers/   # Kiểm tra đầu vào và điều phối xử lý
+│   └── models/        # Schema, truy vấn và giao dịch nghiệp vụ
+├── public/            # HTML, CSS, JavaScript trình duyệt và hình ảnh
+├── scripts/           # Thiết lập, dữ liệu mẫu, sao lưu/reset và kiểm thử
+├── tests/             # Các tệp kiểm thử tự động
+├── index.php          # Tiện ích mở ứng dụng qua Apache trên Windows
+├── .htaccess          # Quy tắc truy cập tại Apache
+├── .env.example       # Cấu hình môi trường mẫu
+├── package.json       # Thư viện và các lệnh dự án
+└── package-lock.json  # Khóa phiên bản thư viện
 ```
 
-Luồng API chính: **trình duyệt → routes/middleware → controller → model → MySQL/MariaDB**. Kết quả trả về trình duyệt dưới dạng JSON. `server.js` chỉ mở cổng HTTP; cấu hình Express và đăng kí routes nằm tại `src/app.js`.
+CSDL mặc định gồm 17 bảng: `users`, `sessions`, `manager_requests`, `areas`, `rooms`, `beds`, `housing_applications`, `application_events`, `residence_stays`, `residence_events`, `stay_requests`, `support_tickets`, `support_events`, `application_hidden`, `stay_hidden`, `stay_request_hidden` và `support_hidden`. Định nghĩa bảng và cập nhật cấu trúc nằm trong các model, được gọi qua `scripts/setup-db.js`.
 
-## Cơ sở dữ liệu
-
-CSDL `ktx_connect` gồm 17 bảng, tổ chức theo các nhóm:
-
-| Nhóm | Bảng |
-| --- | --- |
-| Tài khoản | `users`, `sessions`, `manager_requests` |
-| Không gian lưu trú | `areas`, `rooms`, `beds` |
-| Đăng kí và xét duyệt | `housing_applications`, `application_events` |
-| Lưu trú | `residence_stays`, `residence_events`, `stay_requests` |
-| Hỗ trợ | `support_tickets`, `support_events` |
-| Ẩn danh sách | `application_hidden`, `stay_hidden`, `stay_request_hidden`, `support_hidden` |
-
-Các thao tác giữ chỗ, xét duyệt và thay đổi lưu trú sử dụng giao dịch, khóa bản ghi và ràng buộc duy nhất để tránh trùng hồ sơ hoặc phân vượt sức chứa. Thông tin đăng kí lưu bản chụp để bảo toàn lịch sử khi thông tin tài khoản hoặc phòng thay đổi.
-
-## Kiểm thử
-
-Bật MySQL và chạy `db:setup` trước khi kiểm thử. Khởi động một máy chủ riêng trong terminal thứ nhất:
-
-```powershell
-$env:PORT='3001'
-npm.cmd start
-```
-
-Trong terminal thứ hai, chạy:
-
-```powershell
-$env:TEST_ORIGIN='http://localhost:3001'
-npm.cmd test
-```
-
-Các tệp kiểm thử chạy tuần tự trên cùng CSDL; những ca kiểm tra cạnh tranh trong từng tệp vẫn gửi yêu cầu đồng thời. Bộ kiểm thử tạo và dọn dữ liệu tạm, đồng thời sử dụng các tài khoản khởi tạo để kiểm tra đăng nhập. Sử dụng CSDL phát triển/kiểm thử với các tài khoản khởi tạo còn khả dụng.
-
-Phạm vi bao phủ gồm xác thực, quyền theo vai trò/khu, quản trị tài khoản, quản lý phòng, giữ chỗ ngay khi đăng kí, duyệt/rút hồ sơ, nhận/chuyển/gia hạn/trả phòng, hỗ trợ, điều hướng URL, báo cáo và các cập nhật đồng thời.
-
-## Báo cáo hệ thống
-
-Admin mở **Báo cáo hệ thống** trong menu hoặc truy cập `/#/reports`. Quản lý và sinh viên không có quyền truy cập trang hoặc API báo cáo.
-
-- Phòng/chỗ ở và lưu trú là số liệu hiện tại, chỉ lọc theo khu: sức chứa, chỗ đang sử dụng/giữ, chỗ có thể phân, phòng đầy/bảo trì/ngừng sử dụng, sinh viên chờ nhận phòng/đang ở/quá hạn/sắp hết hạn trong 30 ngày.
-- Hồ sơ đăng kí, yêu cầu lưu trú và hỗ trợ được lọc theo ngày gửi, tính cả ngày đầu và cuối, tối đa 366 ngày. Mặc định là từ đầu tháng đến hôm nay. Các bảng hiển thị trạng thái hiện tại của những hồ sơ gửi trong kỳ, không phải trạng thái tại một thời điểm trong quá khứ.
-- Báo cáo tính cả hồ sơ đã ẩn khỏi danh sách và yêu cầu hỗ trợ của phòng cũ để giữ đầy đủ lịch sử thống kê. Không có chức năng xuất Excel/PDF.
-
-Kiểm thử thiết lập sử dụng CSDL tạm riêng để kiểm tra khởi tạo đầy đủ trong một lần chạy, chạy lại không ghi đè, chạy đồng thời và sao lưu/khôi phục SQL; các CSDL tạm được dọn sau khi kiểm tra.
-
-## Vận hành và phạm vi hiện tại
-
-- Chạy `npm.cmd run db:setup` sau các cập nhật schema, rồi khởi động lại Node.js. Không dùng script reset dữ liệu để nâng cấp hệ thống.
-- Cấu hình hiện tại lắng nghe tại `127.0.0.1`. Nếu thay đổi `PORT` trong `.env`, khởi động lại Node.js và truy cập cổng mới; `index.php` đọc cổng từ `.env`, không cần sửa `.htaccess`.
-- Đăng nhập/đăng kí có giới hạn tần suất. Phiên thông thường hết hạn sau 8 giờ; tùy chọn ghi nhớ đăng nhập kéo dài 7 ngày.
-- Chưa tích hợp dữ liệu nhà trường, email/SMS/OTP hoặc ảnh đính kèm yêu cầu hỗ trợ. Admin có thể đặt lại mật khẩu cho sinh viên/quản lý. Chưa có chức năng khôi phục mật khẩu admin khi quên mật khẩu; admin đang đăng nhập vẫn đổi mật khẩu qua mục riêng.
-- Hình ảnh minh họa được lưu cục bộ. Thông tin nguồn nằm trong [credits.html](public/credits.html).
+Các phần trong `scripts/` là thành phần hỗ trợ cài đặt, kiểm thử và vận hành của dự án; cần giữ khi bàn giao mã nguồn. Hình ảnh giao diện được lưu trong `public/assets/`, thông tin nguồn ảnh nằm tại [credits.html](public/credits.html).

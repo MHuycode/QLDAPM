@@ -1,6 +1,7 @@
 import {
   listStaffStays,
   listStudentStays,
+  listStudentStayHistory,
   getStayOptions,
   checkinStayInDb,
 } from '../models/residence.model.js';
@@ -40,6 +41,14 @@ export async function getStudentStays(req, res) {
   const data = await listStudentStays(req.user.id);
   res.json(data);
 }
+
+export async function getStudentStayHistory(req, res) {
+  if (req.user.role !== 'student') {
+    return res.status(403).json({ message: 'Chỉ sinh viên được xem lịch sử lưu trú của mình.' });
+  }
+  res.json(await listStudentStayHistory(req.user.id));
+}
+
 
 export async function getStaffStayOptions(req, res) {
   if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ message: 'Mã lưu trú không hợp lệ.' });
